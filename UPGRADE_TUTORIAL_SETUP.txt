@@ -1,0 +1,208 @@
+================================================================================
+UPGRADE TUTORIAL SYSTEM - SETUP GUIDE
+================================================================================
+
+OVERVIEW:
+---------
+A tutorial system has been added to teach first-time players how to upgrade
+their stats (Damage, Fire Rate, Health). The tutorial appears automatically
+after the first level when the player returns to the main menu.
+
+FILES CREATED:
+--------------
+1. Assets/Project Files/Game/Scripts/UI/UIUpgradeTutorial.cs
+   - Main tutorial controller script
+
+FILES MODIFIED:
+---------------
+1. Assets/Project Files/Game/Scripts/UI/UIUpgradesPanel.cs
+   - Added tutorial integration
+   - Added ShowPanel() method to trigger tutorial
+
+2. Assets/Project Files/Game/Scripts/UI/UIMainMenu.cs
+   - Calls ShowPanel() when main menu appears
+
+3. Assets/Project Files/Game/Scripts/UI/UIUpgradeItem.cs
+   - Exposed UpgradeButton property for tutorial access
+
+UNITY SETUP REQUIRED:
+---------------------
+
+Step 1: Create Tutorial UI Elements
+------------------------------------
+1. Open your main menu scene in Unity
+2. Find the Canvas with the UIUpgradesPanel
+3. Create a new GameObject called "UpgradeTutorial" as a child of the Canvas
+4. Add the UIUpgradeTutorial component to it
+
+Step 2: Create Tutorial Overlay
+--------------------------------
+Inside "UpgradeTutorial", create these UI elements:
+
+A. Tutorial Overlay (Full screen dark background):
+   - Create UI > Panel, name it "TutorialOverlay"
+   - Set Anchor: Stretch to full screen
+   - Set Color: Black with Alpha 0.7 (semi-transparent)
+   - This blocks interaction with other UI
+
+B. Tutorial Hand (Animated pointing hand):
+   - Create UI > Image, name it "TutorialHand"
+   - Use a hand/finger pointing sprite
+   - Recommended size: 100x100 pixels
+   - Position will be set dynamically by the script
+
+C. Highlight Image (Shows which button to click):
+   - Create UI > Image, name it "HighlightImage"
+   - Set Color: White with Alpha 0.3
+   - This will highlight the upgrade button
+   - Position and size set dynamically
+
+D. Tutorial Text (Instruction message):
+   - Create UI > Text - TextMeshPro, name it "TutorialText"
+   - Position at top or bottom of screen
+   - Font Size: 32-40
+   - Alignment: Center
+   - Text: "Tap to upgrade your stats!"
+
+Step 3: Configure UIUpgradeTutorial Component
+----------------------------------------------
+Select the "UpgradeTutorial" GameObject and assign:
+
+- Tutorial Overlay: Drag the TutorialOverlay panel
+- Tutorial Hand: Drag the TutorialHand image
+- Tutorial Text: Drag the TutorialText component
+- Highlight Image: Drag the HighlightImage component
+- Tutorial Message: "Tap to upgrade your stats!" (or customize)
+- Highlight Color: White with Alpha 0.3
+- Hand Animation Duration: 1.0 seconds
+
+Step 4: Configure UIUpgradesPanel
+----------------------------------
+1. Find your UIUpgradesPanel GameObject (usually in Main Menu)
+2. Select it in the hierarchy
+3. In the Inspector, find the UIUpgradesPanel component
+4. Assign the Upgrade Tutorial field:
+   - Drag the UpgradeTutorial GameObject you created
+
+Step 5: Hide Tutorial Elements Initially
+-----------------------------------------
+Make sure these are initially hidden:
+- TutorialOverlay: Set Active = false
+- TutorialHand: Set Active = false
+- HighlightImage: Set Active = false
+
+The script will show them automatically when needed.
+
+CUSTOMIZATION OPTIONS:
+----------------------
+
+Tutorial Message:
+- Change the text in the Inspector
+- Examples:
+  * "Tap here to make your character stronger!"
+  * "Upgrade to increase your power!"
+  * "Level up your stats!"
+
+Highlight Color:
+- Adjust in Inspector
+- Recommended: Semi-transparent white (1, 1, 1, 0.3)
+- Or use your game's accent color
+
+Hand Animation:
+- Hand Animation Duration: Control speed (default 1.0s)
+- Faster: 0.7s
+- Slower: 1.5s
+
+HAND SPRITE RECOMMENDATIONS:
+----------------------------
+If you don't have a hand sprite:
+1. Use any pointing finger/hand icon
+2. Recommended size: 128x128 pixels
+3. Should point downward or to the side
+4. Can be white/colored based on your UI theme
+
+Or use these Unicode alternatives in a TextMeshPro:
+- 👆 (U+1F446) - pointing up
+- 👉 (U+1F449) - pointing right
+- 👇 (U+1F447) - pointing down
+
+HOW IT WORKS:
+-------------
+1. Player completes their first level
+2. Returns to main menu
+3. Tutorial checks if it's been shown before (saved in player data)
+4. If first time:
+   - Dark overlay appears
+   - Hand animates pointing to first upgrade button
+   - Highlight appears around the button
+   - Text shows instruction message
+5. Player clicks the upgrade button
+6. Tutorial completes and never shows again
+7. Tutorial state saved permanently
+
+TESTING:
+--------
+To test the tutorial repeatedly:
+
+Method 1 - Delete Save:
+1. Close Unity
+2. Go to: Edit > Clear All PlayerPrefs (Unity menu)
+3. Play the game
+4. Tutorial will show again
+
+Method 2 - Code Test:
+Add this to UIUpgradeTutorial.cs for testing:
+```csharp
+[ContextMenu("Reset Tutorial")]
+public void ResetTutorial()
+{
+    tutorialSave.Value = false;
+    SaveController.MarkAsSaveIsRequired();
+}
+```
+Then right-click the component in Inspector > Reset Tutorial
+
+TROUBLESHOOTING:
+----------------
+
+Tutorial doesn't appear:
+- Check that Tutorial Overlay is assigned in Inspector
+- Verify upgrade panel has at least one upgrade item
+- Check if tutorial was already completed (delete save data)
+
+Hand doesn't animate:
+- Verify TutorialHand has RectTransform component
+- Check Hand Animation Duration is set (default 1.0)
+
+Tutorial blocks everything:
+- Good! That's intended - dark overlay should block other UI
+- Player must click the highlighted upgrade to continue
+
+Highlight in wrong position:
+- Check that HighlightImage is a direct child of Canvas
+- Verify it has a RectTransform component
+
+ADVANCED CUSTOMIZATION:
+-----------------------
+
+Show tutorial after specific level:
+In UIUpgradeTutorial.cs, modify ShouldShowTutorial():
+```csharp
+public bool ShouldShowTutorial()
+{
+    int currentLevel = LevelController.CurrentLevelIndex;
+    return !tutorialSave.Value && currentLevel == 1; // After level 1
+}
+```
+
+Different tutorial for each upgrade:
+Create separate tutorial scripts for Damage, Fire Rate, Health
+and show them in sequence on levels 1, 2, 3.
+
+Custom animation:
+Modify AnimateHand() method to create different animations:
+- Tap repeatedly
+- Circle motion
+- Pulse effect
+
+================================================================================

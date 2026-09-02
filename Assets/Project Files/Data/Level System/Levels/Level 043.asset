@@ -1,0 +1,712 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c615044c00c70fd4487244b98279f25e, type: 3}
+  m_Name: Level 043
+  m_EditorClassIdentifier: 
+  note: Level 43
+  movementMode: 2
+  cameraDataId: desert_camera
+  rewardCurrency: 0
+  rewardAmount: 20
+  playerSpawnPositionZ: 5
+  characterType: 0
+  overrideBonusStage: {fileID: 0}
+  gatesData:
+  - id: gate_range
+    position: {x: -1.5, y: 0, z: 146}
+    gateType: 5
+    operationType: 0
+    numericalValue: 2.1
+    updateOnHit: 1
+    step: 0.05
+    explicitId: default_character
+    charactersAmount: 1
+  - id: gate_character
+    position: {x: -1.5, y: 0, z: 83}
+    gateType: 0
+    operationType: 0
+    numericalValue: 1
+    updateOnHit: 1
+    step: 0.1
+    explicitId: default_character
+    charactersAmount: 1
+  - id: gate_range
+    position: {x: -2, y: 0, z: 74}
+    gateType: 5
+    operationType: 2
+    numericalValue: 1.3
+    updateOnHit: 1
+    step: 0.025
+    explicitId: default_character
+    charactersAmount: 1
+  - id: gate_character
+    position: {x: 0, y: 0, z: 74}
+    gateType: 0
+    operationType: 0
+    numericalValue: 1
+    updateOnHit: 1
+    step: 0.1
+    explicitId: heavy_character
+    charactersAmount: 1
+  - id: gate_character
+    position: {x: 2, y: 0, z: 74}
+    gateType: 0
+    operationType: 0
+    numericalValue: 1
+    updateOnHit: 1
+    step: 0.1
+    explicitId: heavy_character
+    charactersAmount: 1
+  - id: gate_money
+    position: {x: 0, y: 0, z: 65}
+    gateType: 6
+    operationType: 0
+    numericalValue: 7
+    updateOnHit: 1
+    step: 0.25
+    explicitId: default_character
+    charactersAmount: 1
+  - id: gate_weapon
+    position: {x: 2, y: 0, z: 65}
+    gateType: 1
+    operationType: 0
+    numericalValue: 1
+    updateOnHit: 1
+    step: 0.1
+    explicitId: minigun
+    charactersAmount: 1
+  - id: gate_weapon
+    position: {x: -1.5, y: 0, z: 38}
+    gateType: 1
+    operationType: 0
+    numericalValue: 1
+    updateOnHit: 1
+    step: 0.1
+    explicitId: minigun
+    charactersAmount: 1
+  boostersData:
+  - id: booster_range
+    position: {x: 1.5, y: 0, z: 146}
+    boosterType: 5
+    operationType: 0
+    numericalValue: 0.7
+    explicitId: 
+    charactersAmount: 1
+  - id: booster_damage
+    position: {x: -1.5, y: 0, z: 119}
+    boosterType: 3
+    operationType: 1
+    numericalValue: 0.1
+    explicitId: 
+    charactersAmount: 1
+  - id: booster_weapon
+    position: {x: -1.5, y: 0, z: 110}
+    boosterType: 1
+    operationType: 0
+    numericalValue: 1
+    explicitId: shotgun
+    charactersAmount: 1
+  - id: booster_range
+    position: {x: 1.5, y: 0, z: 110}
+    boosterType: 5
+    operationType: 2
+    numericalValue: 1.34
+    explicitId: 
+    charactersAmount: 1
+  - id: booster_character
+    position: {x: 1.5, y: 0, z: 101}
+    boosterType: 0
+    operationType: 0
+    numericalValue: 1
+    explicitId: default_character
+    charactersAmount: 1
+  - id: booster_fire_rate
+    position: {x: -1.5, y: 1, z: 56}
+    boosterType: 4
+    operationType: 2
+    numericalValue: 1.33
+    explicitId: 
+    charactersAmount: 1
+  - id: booster_character
+    position: {x: 1.5, y: 0, z: 47}
+    boosterType: 0
+    operationType: 0
+    numericalValue: 1
+    explicitId: default_character
+    charactersAmount: 1
+  - id: booster_health
+    position: {x: 1.52, y: 1, z: 29.23}
+    boosterType: 2
+    operationType: 0
+    numericalValue: 2
+    explicitId: 
+    charactersAmount: 1
+  - id: booster_health
+    position: {x: -1.44, y: 1, z: 21.83}
+    boosterType: 2
+    operationType: 0
+    numericalValue: 2
+    explicitId: 
+    charactersAmount: 1
+  obstaclesData:
+  - id: small_obstacle
+    position: {x: -1.5, y: 0, z: 137}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 9
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: 1.5, y: 0, z: 137}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 10
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: -1.5, y: 0, z: 135.5}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 18
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: 1.5, y: 0, z: 135.5}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 1
+    health: 20
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: -1.5, y: 0, z: 128}
+    dropType: 0
+    dropCurrencyType: 0
+    dropItemsCount: 4
+    dropItemValue: 2
+    health: 14
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: 1.5, y: 0, z: 128}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 9
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: -1.5, y: 0, z: 101}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 21
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: 1.5, y: 0, z: 83}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 11
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: -1.5, y: 0, z: 56}
+    dropType: 0
+    dropCurrencyType: 0
+    dropItemsCount: 3
+    dropItemValue: 2
+    health: 12
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: 1.5, y: 0, z: 56}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 22
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: 1.52, y: 0, z: 29.23}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 1
+    health: 5
+    boosterHeight: 1
+  - id: small_obstacle
+    position: {x: -1.44, y: 0, z: 21.83}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 1
+    health: 5
+    boosterHeight: 1
+  enemiesData:
+  - id: enemy
+    position: {x: -2, y: 0, z: 155}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 155}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 155}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 150.9}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 150.9}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 150.9}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 143.09999}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 143.09999}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 143.09999}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 131.6}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 131.6}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 131.6}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 120.63}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 120.63}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 120.63}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 114}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 114}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 114}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 106.1}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 106.1}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 106.1}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 94.409996}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 94.409996}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 94.409996}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy_heavy
+    position: {x: 0.08, y: 0, z: 88.92}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 3
+    health: 20
+    damage: 1
+    fireRate: 2
+    gunId: none
+  - id: enemy
+    position: {x: 0, y: 0, z: 79.049995}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 77}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 77}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -2, y: 0, z: 71.1}
+    dropType: -1
+    dropCurrencyType: 0
+    dropItemsCount: 0
+    dropItemValue: 0
+    health: 4
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 0, y: 0, z: 71.1}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2, y: 0, z: 71.1}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 11
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2.28, y: 0, z: 67.75}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy_heavy
+    position: {x: -2, y: 0, z: 65}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 3
+    health: 13
+    damage: 1
+    fireRate: 2
+    gunId: minigun
+  - id: enemy
+    position: {x: 0.63, y: 0, z: 61.18}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -0.53, y: 0, z: 51.57}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: 2.28, y: 0, z: 49.82}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 5
+    damage: 1
+    fireRate: 15
+    gunId: default_gun
+  - id: enemy
+    position: {x: -1.5, y: 0, z: 47}
+    dropType: 0
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 2
+    health: 10
+    damage: 1
+    fireRate: 15
+    gunId: none
+  - id: enemy
+    position: {x: 1.5, y: 0, z: 38}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 1
+    health: 8
+    damage: 1
+    fireRate: 15
+    gunId: none
+  - id: enemy
+    position: {x: -0.25, y: 1.14, z: 28.279999}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 1
+    health: 8
+    damage: 1
+    fireRate: 15
+    gunId: none
+  - id: enemy
+    position: {x: 1.8, y: 1.14, z: 19.619999}
+    dropType: 1
+    dropCurrencyType: 0
+    dropItemsCount: 1
+    dropItemValue: 1
+    health: 8
+    damage: 1
+    fireRate: 15
+    gunId: none
+  finishLevelData:
+  - id: finish
+    position: {x: 0, y: 0, z: 164}
+  roadsData:
+  - id: road_desert
+    position: {x: 0, y: 0, z: 190}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 180}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 170}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 160}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 150}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 140}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 130}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 120}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 110}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 100}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 90}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 80}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 70}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 60}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 50}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 40}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 30}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 20}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 10}
+  - id: road_desert
+    position: {x: 0, y: 0, z: 0}
+  environmentLevelData:
+  - id: environment_desert
+    position: {x: 0, y: 0, z: 160}
+  - id: environment_desert
+    position: {x: 0, y: 0, z: 120}
+  - id: environment_desert
+    position: {x: 0, y: 0, z: 80}
+  - id: environment_desert
+    position: {x: 0, y: 0, z: 40}
+  - id: environment_desert
+    position: {x: 0, y: 0, z: 0}

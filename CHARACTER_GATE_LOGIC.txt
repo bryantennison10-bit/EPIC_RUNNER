@@ -1,0 +1,249 @@
+================================================================================
+              CHARACTER GATE COUNT - COMPLETE LOGIC FLOW
+                          December 22, 2025
+================================================================================
+
+OVERVIEW:
+The CharacterCountGateBehavior is a special gate type that lets players 
+add/remove characters from their team. It updates dynamically when shot.
+
+================================================================================
+                        CLASS HIERARCHY
+================================================================================
+
+GateBehavior (Base class)
+    ↓
+NumericalGateBehavior (Handles numeric gates like Damage, Health, etc.)
+    ↓
+CharacterCountGateBehavior (Special behavior for character count gates)
+
+================================================================================
+                    1. INITIALIZATION PHASE
+================================================================================
+
+CharacterCountGateBehavior.Init(AbstractLevelData data)
+├─ Call: base.Init(data)
+│  └─ Sets: Data = (GateLevelData)data
+│  └─ Sets: transform.position = data.Position
+│  └─ Sets: CanBePickedUp = true
+│
+├─ Call: NumericalGateBehavior.Init()
+│  ├─ Sets: OperationType = Data.OperationType (Plus or Minus)
+│  ├─ Sets: Value = Data.NumericalValue (e.g., +5 or -10)
+│  ├─ Sets: UpdateOnHit = Data.UpdateOnHit (true by default)
+│  ├─ Sets: Step = Data.Step (increment per bullet hit)
+│  └─ Calls: UpdateVisuals() and UpdateText()
+│
+└─ Rounds Value to integer
+   └─ Value = Mathf.RoundToInt(Value)
+
+RESULT: Gate displays "+" or "-" with number, ready for interaction
+
+================================================================================
+                    2. BEING HIT BY BULLETS
+================================================================================
+
+When player bullets hit the gate:
+
+CharacterCountGateBehavior.GetHit(float damage, Vector3 hitPoint, float gunModifier)
+├─ Check: if (!UpdateOnHit) return → (if gate can't be hit, exit)
+│
+├─ Calculate integer step:
+│  └─ intStep = Mathf.RoundToInt(Step * gunModifier)
+│  └─ If step is 0, set minimum step = 1
+│
+└─ Call: UpdateValue(intStep)
+
+
+CharacterCountGateBehavior.UpdateValue(float step)
+├─ LOGIC FOR MINUS GATE (e.g., -10):
+│  ├─ Value += step  (ADD step to move towards positive)
+│  │  └─ Example: -10 + 1 = -9
+│  │
+│  └─ IF Value >= 0:
+│     ├─ Set: Value = step (reset to 1)
+│     ├─ Set: OperationType = OperationType.Plus (convert to PLUS)
+│     └─ Call: UpdateVisuals() (change red to blue)
+│
+├─ LOGIC FOR PLUS GATE (e.g., +5):
+│  └─ Value += step  (normal ADD)
+│     └─ Example: +5 + 1 = +6
+│
+└─ Call: UpdateText() → displays new value
+
+
+CharacterCountGateBehavior.GetValueText()
+└─ Return: BoosterHelper.GetSymbol(OperationType) + Mathf.RoundToInt(Value).ToString()
+   ├─ Example output: "+6" or "-9"
+   └─ Always integer, no decimals
+
+RESULT: Gate value updates on screen, shows progression
+
+================================================================================
+                3. PLAYER TOUCHES GATE (Pickup)
+================================================================================
+
+When player character collides with gate trigger:
+
+GateBehavior.OnTriggerEnter(Collider other)
+├─ Check: CharacterBehavior character = other.GetComponent<CharacterBehavior>()
+├─ Check: if (character != null && CanBePickedUp)
+│  └─ Call: Apply(character.Player)
+│  └─ Call: OnPickedUp?.Invoke(this)
+│
+└─ Sets: CanBePickedUp = false (prevent double pickup)
+
+
+CharacterCountGateBehavior.Apply(PlayerBehavior player)
+├─ Sets: CanBePickedUp = false
+├─ Sets: gameObject.SetActive(false) → (removes gate from scene immediately)
+│
+├─ Get: int value = Mathf.RoundToInt(Value)
+│
+├─ IF OperationType is PLUS or MULTIPLY:
+│  └─ Call: player.AddCharacters(value)
+│     └─ Adds 'value' number of new characters to player's team
+│
+├─ ELSE IF OperationType is MINUS or DIVIDE:
+│  └─ Call: player.RemoveCharacters(value)
+│     └─ Removes 'value' number of characters from player's team
+│
+├─ Call: PlayGateSound(true) → plays pickup sound
+│
+└─ Coroutine: AddCharactersDelayed() waits 1 frame before actually adding
+
+RESULT: Players added/removed, gate disappears, no collision issues
+
+================================================================================
+                      4. EXAMPLE SCENARIOS
+================================================================================
+
+SCENARIO 1: PLUS GATE +5
+─────────────────────────
+Initial State:     +5  (blue color, positive visuals)
+Player hits x1:    +6  (value increases)
+Player hits x2:    +7
+Player hits x3:    +8
+Player touches:    AddCharacters(8) → 8 new soldiers join team
+
+SCENARIO 2: MINUS GATE -10
+──────────────────────────
+Initial State:     -10 (red color, negative visuals)
+Player hits x1:    -9  (moves towards positive)
+Player hits x2:    -8
+Player hits x3:    -7
+Player hits x10:   0   (reaches zero)
+Player hits x11:   +1  (auto-converts to PLUS, blue color)
+Player hits x12:   +2
+Player touches:    RemoveCharacters(2) → 2 soldiers leave team
+               OR  AddCharacters(2)  → if converted to PLUS
+
+SCENARIO 3: MINUS GATE REACHED ZERO
+────────────────────────────────────
+Initial State:     -5
+Player hits x5:    0   (reaches exactly zero)
+Auto-conversion:   Becomes +1 (OperationType changes to Plus)
+                   Visuals change from red to blue
+Player hits x1:    +2
+Player touches:    AddCharacters(2)
+
+================================================================================
+                    DATA FLOW DIAGRAM
+================================================================================
+
+                    GateLevelData (Config)
+                    ├─ GateType: CharacterCount
+                    ├─ OperationType: Plus/Minus
+                    ├─ NumericalValue: 5 or -10
+                    ├─ UpdateOnHit: true
+                    └─ Step: 1
+                            ↓
+                    CharacterCountGateBehavior
+                    ├─ Init(data)
+                    │  └─ Value = 5 (or -10)
+                    │  └─ OperationType = Plus (or Minus)
+                    │
+                    ├─ GetHit() → UpdateValue()
+                    │  └─ Value changes: 5→6 or -10→-9
+                    │  └─ Display updates
+                    │
+                    └─ Apply() → AddCharacters/RemoveCharacters
+                       └─ Player gains/loses soldiers
+
+================================================================================
+                      KEY METHODS SUMMARY
+================================================================================
+
+1. Init(AbstractLevelData data)
+   → Initializes gate with data, rounds value to integer
+
+2. GetHit(float damage, Vector3 hitPoint, float gunModifier)
+   → Called when bullets hit gate
+   → Calculates step and calls UpdateValue()
+
+3. UpdateValue(float step) [OVERRIDDEN]
+   → MINUS: Value += step (moves towards positive)
+   → PLUS: Value += step (normal increase)
+   → Auto-converts MINUS to PLUS when Value >= 0
+
+4. GetValueText() [OVERRIDDEN]
+   → Returns display text: "+5" or "-10"
+   → Always shows as integer
+
+5. UpdateText()
+   → Updates the on-screen text display
+
+6. Apply(PlayerBehavior player) [OVERRIDDEN]
+   → Gate picked up by player
+   → Deactivates gate immediately (prevents stuck players)
+   → Calls AddCharacters() or RemoveCharacters()
+   → Plays sound effect
+
+================================================================================
+                    CONFIGURATION IN LEVEL DATA
+================================================================================
+
+To create a CharacterCount gate in a level:
+
+GateLevelData settings:
+├─ gateType = GateType.CharacterCount
+├─ operationType = OperationType.Plus  (or Minus)
+├─ numericalValue = 5  (e.g., +5 or -10)
+├─ updateOnHit = true  (can be hit by bullets)
+├─ step = 1  (increment per bullet)
+├─ explicitId = "character_type"  (unused for count gate)
+└─ charactersAmount = 1  (unused for count gate)
+
+Prefab: Gate_CharacterCount.prefab
+├─ Script: NumericalGateBehavior (with CharacterCountGateBehavior as override)
+├─ Collider: Box Collider (trigger)
+├─ Visual: Gate Body (Image), Bouncing Visuals
+└─ Text: Value Text (displays +5 or -10)
+
+================================================================================
+                         SPECIAL FEATURES
+================================================================================
+
+1. AUTOMATIC TYPE CONVERSION
+   - MINUS gate can convert to PLUS when hit enough times
+   - Color changes from red to blue
+   - Behavior switches from RemoveCharacters to AddCharacters
+
+2. INTEGER-ONLY VALUES
+   - All values rounded to integers (no decimals)
+   - 5.7 becomes 6, -10.3 becomes -10
+
+3. MINIMUM STEP
+   - If calculated step is 0, forced to 1
+   - Prevents gate from not changing
+
+4. NO PLAYER STUCK BUG
+   - Gate deactivated BEFORE characters added
+   - Prevents collision between new characters and gate
+   - Camera continues moving forward smoothly
+
+5. DELAYED CHARACTER ADDITION
+   - Characters added one frame after gate pickup
+   - Gives gate time to disappear from scene
+
+================================================================================

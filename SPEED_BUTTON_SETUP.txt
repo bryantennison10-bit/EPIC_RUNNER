@@ -1,0 +1,247 @@
+================================================================================
+GAME SPEED BUTTON - SETUP GUIDE
+================================================================================
+
+OVERVIEW:
+---------
+A speed control button has been added to the gameplay screen that allows
+players to change game speed during levels. Cycles through: 1x → 2x → 4x → 5x
+
+FILES CREATED:
+--------------
+1. Assets/Project Files/Game/Scripts/UI/UIGameSpeedButton.cs
+   - Speed button controller
+
+FILES MODIFIED:
+---------------
+1. Assets/Project Files/Game/Scripts/UI/UIGame.cs
+   - Integrated speed button
+   - Auto-resets speed when leaving level
+
+UNITY SETUP (STEP-BY-STEP):
+----------------------------
+
+Step 1: Find the UIGame Canvas
+-------------------------------
+1. Open your Game scene in Unity
+2. Find the Canvas that contains UIGame
+3. Locate the UIGame GameObject (should have UIGame component)
+
+Step 2: Create Speed Button UI
+-------------------------------
+Inside the UIGame GameObject hierarchy, create:
+
+A. Create Button Container:
+   - Right-click UIGame GameObject
+   - Create UI > Empty GameObject
+   - Name it "SpeedButton"
+   - Position: Top-right corner (recommended)
+   
+B. Add Button Component:
+   - Right-click "SpeedButton"
+   - Create UI > Button - TextMeshPro
+   - This creates Button with Text automatically
+   
+C. Configure Button:
+   - Select the Button GameObject
+   - RectTransform settings:
+     * Anchor: Bottom-Right
+     * Pos X: -120
+     * Pos Y: 80
+     * Width: 100
+     * Height: 60
+   
+D. Style the Button:
+   - Background color: Semi-transparent dark (0, 0, 0, 0.7)
+   - Or use your UI theme color
+   
+E. Configure Text:
+   - Select the Text (TMP) child object
+   - Set Font Size: 32-40
+   - Set Alignment: Center
+   - Default text will be "1x"
+   - Color: White or your UI text color
+
+Step 3: Add UIGameSpeedButton Component
+----------------------------------------
+1. Select the "SpeedButton" GameObject (parent container)
+2. In Inspector, click "Add Component"
+3. Search for "UIGameSpeedButton"
+4. Add the component
+
+Step 4: Assign References
+--------------------------
+With "SpeedButton" selected:
+1. In UIGameSpeedButton component:
+   - Speed Button: Drag the Button GameObject
+   - Speed Text: Drag the Text (TMP) child GameObject
+   - Speed Values: Should show [1, 2, 4, 5] by default
+     (You can customize these if needed)
+
+Step 5: Connect to UIGame
+--------------------------
+1. Select the UIGame GameObject (root canvas object)
+2. Find the UIGame component
+3. Locate the "Game Speed Button" field
+4. Drag your "SpeedButton" GameObject into this field
+
+Step 6: Test
+------------
+1. Play the game
+2. Start a level
+3. Click the speed button
+4. It should cycle: 1x → 2x → 4x → 5x → 1x (loops)
+5. Game should speed up/slow down accordingly
+6. When level ends, speed resets to 1x automatically
+
+VISUAL LAYOUT EXAMPLE:
+----------------------
+Position: Bottom-Right corner (below currency display)
+
+    ┌─────────────────────────────────┐
+    │  LEVEL 1          💎 16.7K      │
+    │                                 │
+    │                                 │
+    │           🏃 Player             │
+    │                                 │
+    │                            [2x] │ ← Speed button here
+    └─────────────────────────────────┘
+
+CUSTOMIZATION OPTIONS:
+----------------------
+
+Change Speed Values:
+- In UIGameSpeedButton component
+- Modify Speed Values array
+- Examples:
+  * [1, 1.5, 2, 3] - More granular control
+  * [1, 2, 3] - Only 3 speeds
+  * [0.5, 1, 2, 4] - Include slow motion
+
+Change Button Position:
+- Select SpeedButton GameObject
+- Adjust RectTransform position
+- Popular positions:
+  * Bottom-Right: (-120, 80) ← Current/Recommended
+  * Top-Right: (-120, -80)
+  * Top-Left: (120, -80)
+  * Bottom-Left: (120, 80)
+
+Change Button Style:
+- Modify Button's Image component
+- Add button sprites (Normal, Highlighted, Pressed)
+- Adjust colors to match your UI theme
+
+Add Icon:
+- Add UI > Image as child of Button
+- Use a speed icon (⚡, ⏩, etc.)
+- Position next to or replace text
+
+ADVANCED CUSTOMIZATION:
+-----------------------
+
+Add Visual Feedback:
+In UIGameSpeedButton.cs, modify OnSpeedButtonClicked():
+
+```csharp
+private void OnSpeedButtonClicked()
+{
+    currentSpeedIndex = (currentSpeedIndex + 1) % speedValues.Length;
+    
+    UpdateSpeedDisplay();
+    ApplySpeed();
+    
+    // Add scale animation
+    transform.DOPunchScale(Vector3.one * 0.2f, 0.3f);
+    
+    AudioController.PlaySound(AudioController.AudioClips.buttonSound);
+}
+```
+
+Add Color Change Based on Speed:
+In UIGameSpeedButton.cs:
+
+```csharp
+[SerializeField] Color normalColor = Color.white;
+[SerializeField] Color fastColor = Color.red;
+
+private void UpdateSpeedDisplay()
+{
+    float currentSpeed = speedValues[currentSpeedIndex];
+    speedText.text = currentSpeed + "x";
+    
+    // Change color based on speed
+    float t = (float)currentSpeedIndex / (speedValues.Length - 1);
+    speedText.color = Color.Lerp(normalColor, fastColor, t);
+}
+```
+
+Save Player Preference:
+Add to UIGameSpeedButton.cs:
+
+```csharp
+private SimpleIntSave speedSave;
+
+public void Init()
+{
+    speedSave = SaveController.GetSaveObject<SimpleIntSave>("game_speed_preference");
+    currentSpeedIndex = Mathf.Clamp(speedSave.Value, 0, speedValues.Length - 1);
+    
+    if (speedButton != null)
+    {
+        speedButton.onClick.AddListener(OnSpeedButtonClicked);
+    }
+    
+    UpdateSpeedDisplay();
+    ApplySpeed();
+}
+
+private void OnSpeedButtonClicked()
+{
+    currentSpeedIndex = (currentSpeedIndex + 1) % speedValues.Length;
+    speedSave.Value = currentSpeedIndex;
+    
+    UpdateSpeedDisplay();
+    ApplySpeed();
+    
+    AudioController.PlaySound(AudioController.AudioClips.buttonSound);
+}
+```
+
+TROUBLESHOOTING:
+----------------
+
+Button doesn't appear:
+- Check that SpeedButton is active in hierarchy
+- Verify it's a child of UIGame Canvas
+- Check RectTransform position is visible on screen
+
+Clicking does nothing:
+- Verify Button component has UIGameSpeedButton script
+- Check Speed Button field is assigned in Inspector
+- Ensure Speed Text field is assigned
+
+Speed doesn't change:
+- Check Speed Values array has values
+- Verify ApplySpeed() is being called
+- Check console for errors
+
+Speed doesn't reset:
+- Make sure UIGame has reference to gameSpeedButton
+- Verify ResetSpeed() is called in PlayHideAnimation()
+
+Button positioned wrong:
+- Adjust RectTransform anchor and position
+- Use Anchor Presets (top-right corner button)
+- Check Safe Area settings if on mobile
+
+FEATURES:
+---------
+✅ Cycles through 4 speed settings (1x, 2x, 4x, 5x)
+✅ Shows current speed on button
+✅ Plays sound on click
+✅ Automatically resets to 1x when level ends
+✅ Easy to customize speeds
+✅ Works with all levels automatically
+
+================================================================================
