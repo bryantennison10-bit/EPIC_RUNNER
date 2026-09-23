@@ -51,5 +51,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "EPIC_RUNNER.sln"
+    "dotnet.defaultSolution": "EPIC_RUNNER.slnx"
 }

@@ -1,4 +1,4 @@
-﻿#pragma warning disable 649
+#pragma warning disable 649
 
 using UnityEngine;
 using UnityEditor;
@@ -580,14 +580,7 @@ namespace Watermelon.LevelEditor
                     }
                     else if (AssetPreview.GetAssetPreview(tempGameobject) == null)
                     {
-                        if (AssetPreview.IsLoadingAssetPreview(tempGameobject.GetInstanceID()))
-                        {
-                            itemContent = new GUIContent(AssetPreview.GetAssetPreview(tempGameobject), tempGameobject.name);
-                        }
-                        else
-                        {
-                            itemContent = new GUIContent(AssetPreview.GetMiniThumbnail(tempGameobject), tempGameobject.name);
-                        }
+                        itemContent = new GUIContent(AssetPreview.GetMiniThumbnail(tempGameobject), tempGameobject.name);
                     }
                     else
                     {
@@ -1218,7 +1211,6 @@ namespace Watermelon.LevelEditor
             }
         }
 
-        [SerializeField]
         private enum ItemType
         {
             Gates = 0,

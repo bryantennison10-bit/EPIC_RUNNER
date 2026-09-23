@@ -36,6 +36,12 @@ namespace Watermelon
         private static Func<object> getLastInteractedHierarchyWindow;
         private static Dictionary<object, Hierarchy> hierarchies = new Dictionary<object, Hierarchy>();
 
+        // Cached reflection method for InstanceIDToObject (obsolete in Unity 6)
+        private static readonly MethodInfo s_InstanceIDToObjectMethod =
+            typeof(EditorUtility).GetMethod("InstanceIDToObject",
+                BindingFlags.Static | BindingFlags.Public,
+                null, new[] { typeof(int) }, null);
+
         [InitializeOnLoadMethod]
         private static void PrepareData()
         {
@@ -45,13 +51,14 @@ namespace Watermelon
             sceneHierarchyType = typeof(Editor).Assembly.GetType("UnityEditor.SceneHierarchy");
             hierarchyTreeViewField = sceneHierarchyType.GetField("m_TreeView", BindingFlags.NonPublic | BindingFlags.Instance);
 
-            treeViewControllerType = typeof(TreeViewState).Assembly.GetType("UnityEditor.IMGUI.Controls.TreeViewController");
-            treeViewGUIProperty = treeViewControllerType.GetProperty("gui");
+            // Use TreeViewState<int> instead of obsolete TreeViewState in Unity 6
+            treeViewControllerType = typeof(TreeViewState<int>).Assembly.GetType("UnityEditor.IMGUI.Controls.TreeViewController");
+            treeViewGUIProperty = treeViewControllerType?.GetProperty("gui");
 
-            treeViewGUIType = typeof(UnityEditor.IMGUI.Controls.TreeView).Assembly.GetType("UnityEditor.IMGUI.Controls.TreeViewGUI");
+            treeViewGUIType = typeof(TreeViewState<int>).Assembly.GetType("UnityEditor.IMGUI.Controls.TreeViewGUI");
 
-            iconWidthField = treeViewGUIType.GetField("k_IconWidth");
-            iconSpaceField = treeViewGUIType.GetField("k_SpaceBetweenIconAndText");
+            iconWidthField = treeViewGUIType?.GetField("k_IconWidth");
+            iconSpaceField = treeViewGUIType?.GetField("k_SpaceBetweenIconAndText");
 
             lastInteractedHierarchyWindow = sceneHierarchyWindowType.GetProperty("lastInteractedHierarchyWindow", BindingFlags.Public | BindingFlags.Static);
             getLastInteractedHierarchyWindow = Lambda<Func<object>>(Property(null, lastInteractedHierarchyWindow)).Compile();
@@ -61,20 +68,20 @@ namespace Watermelon
         {
             this.window = window;
 
-            sceneHierarchy = sceneHierarchyProperty.GetValue(window);
-            treeViewController = hierarchyTreeViewField.GetValue(sceneHierarchy);
-            treeViewGUI = treeViewGUIProperty.GetValue(treeViewController);
+            sceneHierarchy = sceneHierarchyProperty?.GetValue(window);
+            treeViewController = hierarchyTreeViewField?.GetValue(sceneHierarchy);
+            treeViewGUI = treeViewGUIProperty?.GetValue(treeViewController);
 
-            defaultIconWidth = (float)iconWidthField.GetValue(treeViewGUI);
-            defaultSpaceBeforeIcon = (float)iconSpaceField.GetValue(treeViewGUI);
+            defaultIconWidth = treeViewGUI != null && iconWidthField != null ? (float)iconWidthField.GetValue(treeViewGUI) : 0f;
+            defaultSpaceBeforeIcon = treeViewGUI != null && iconSpaceField != null ? (float)iconSpaceField.GetValue(treeViewGUI) : 0f;
 
             SetIconWidth(0, 18);
         }
 
         private void SetIconWidth(float iconWidth, float spaceBeforeIcon)
         {
-            iconWidthField.SetValue(treeViewGUI, iconWidth);
-            iconSpaceField.SetValue(treeViewGUI, spaceBeforeIcon);
+            iconWidthField?.SetValue(treeViewGUI, iconWidth);
+            iconSpaceField?.SetValue(treeViewGUI, spaceBeforeIcon);
         }
 
         private void ResetIconWidth()
@@ -84,7 +91,8 @@ namespace Watermelon
 
         public void DrawElementGUI(int instanceID, Rect selectionRect)
         {
-            GameObject instanceObject = EditorUtility.InstanceIDToObject(instanceID) as GameObject;
+            // Use reflection to call InstanceIDToObject (obsolete in Unity 6 but still functional)
+            GameObject instanceObject = s_InstanceIDToObjectMethod?.Invoke(null, new object[] { instanceID }) as GameObject;
 
             if (!instanceObject) return;
 

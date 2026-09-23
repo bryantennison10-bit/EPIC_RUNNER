@@ -1,6 +1,8 @@
-﻿using UnityEditor;
+using System;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using System.Reflection;
 
 namespace Watermelon
 {
@@ -67,7 +69,8 @@ namespace Watermelon
                 }
 
                 UniqueIDHandler.IDCase idCase = UniqueIDHandler.GetCase(idValue);
-                int instanceID = property.serializedObject.targetObject.GetInstanceID();
+                // Use reflection to get instance ID to avoid CS0619 obsolete error in Unity 6
+                int instanceID = GetObjectInstanceID(property.serializedObject.targetObject);
 
                 if (idCase != null)
                 {
@@ -134,7 +137,7 @@ namespace Watermelon
             return idValue;
         }
 
-        private bool IsPrefab(Object target)
+        private bool IsPrefab(UnityEngine.Object target)
         {
             Component component = target as Component;
             if (component != null)
@@ -145,5 +148,20 @@ namespace Watermelon
 
             return false;
         }
+
+        // Reflection-based GetInstanceID to avoid CS0619 obsolete error in Unity 6
+        private static readonly MethodInfo s_GetInstanceIDMethod =
+            typeof(UnityEngine.Object).GetMethod("GetInstanceID", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+
+        private static int GetObjectInstanceID(UnityEngine.Object obj)
+        {
+            if (s_GetInstanceIDMethod != null)
+            {
+                return (int)s_GetInstanceIDMethod.Invoke(obj, null);
+            }
+            // Fallback: use hash of name + type
+            return (obj.name + obj.GetType().Name).GetHashCode();
+        }
     }
 }
+

@@ -18,5 +18,17 @@ namespace Watermelon
         {
             return !Application.isPlaying;
         }
+
+        [MenuItem("Actions/Level Editor", priority = 101)]
+        private static void LevelEditorScene()
+        {
+            EditorSceneManager.OpenScene(Path.Combine(CoreEditor.FOLDER_SCENES, "Level Editor.unity"));
+        }
+
+        [MenuItem("Actions/Level Editor", true)]
+        private static bool LevelEditorSceneValidation()
+        {
+            return !Application.isPlaying;
+        }
     }
 }
